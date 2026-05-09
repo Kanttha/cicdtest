@@ -13,3 +13,10 @@ test('logout should clear the token', () => {
   session.logout();
   expect(session.getToken()).toBeNull();
 });
+
+test('session should be refreshed after login', () => {
+  const oldToken = session.getToken();
+  login('user', 'pass');
+  const newToken = session.getToken();
+  expect(newToken).not.toBe(oldToken);
+});
